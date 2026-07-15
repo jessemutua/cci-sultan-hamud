@@ -1,0 +1,40 @@
+import { Link } from 'react-router-dom';
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+  return (
+    <footer className="bg-brand-900 text-white mt-16">
+      <div className="max-w-6xl mx-auto px-4 py-10 grid gap-8 md:grid-cols-3">
+        <div>
+          <h3 className="font-serif text-lg text-gold mb-2">CCI Sultan Hamud</h3>
+          <p className="text-sm text-brand-100">
+            A community of believers impacting the world with the gospel of our Lord Jesus
+            Christ. A local church under the covering of Christian Church International (CCI).
+          </p>
+        </div>
+        <div>
+          <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-gold">Service Times</h4>
+          <ul className="text-sm space-y-1 text-brand-100">
+            <li>Sunday Corporate Prayer — 8:00am – 9:00am</li>
+            <li>Sunday Service — 9:00am – 12:30pm</li>
+            <li>Children & Teens Service — 10:00am – 11:30am</li>
+            <li>Wednesday Home Fellowships — 7:00pm – 8:00pm</li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-gold">Quick Links</h4>
+          <ul className="text-sm space-y-1 text-brand-100">
+            <li><Link to="/about" className="hover:text-gold">About & Our Covering</Link></li>
+            <li><Link to="/events" className="hover:text-gold">Events</Link></li>
+            <li><Link to="/gallery" className="hover:text-gold">Gallery</Link></li>
+            <li><Link to="/contact" className="hover:text-gold">Contact</Link></li>
+            <li><Link to="/admin/login" className="text-brand-300 hover:text-gold">Admin</Link></li>
+          </ul>
+        </div>
+      </div>
+      <div className="text-center text-xs text-brand-300 py-4 border-t border-brand-800">
+        © {year} Christian Church International — Sultan Hamud. Along Mombasa Road.
+      </div>
+    </footer>
+  );
+}
