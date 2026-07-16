@@ -76,11 +76,13 @@ export default function Home() {
         <div className="bg-brand-50 border border-brand-100 rounded-lg p-6">
           <h3 className="font-serif text-lg font-semibold text-brand-900 mb-3">Service Times</h3>
           <ul className="space-y-2 text-brand-700 text-sm">
-            <li><strong>Sunday School:</strong> 8:00am – 9:00am</li>
+            <li><strong>Sunday School:</strong> 7:00am – 9:00am</li>
             <li><strong>First Service:</strong> 9:00am – 10:30am</li>
-            <li><strong>Second Service:</strong> 10:30am – 12:30pm</li>
+            <li><strong>Second Service:</strong> 10:30am onwards</li>
             <li className="text-brand-500 text-xs">Sunday School (2nd session) & Teens Class run alongside Second Service</li>
-            <li><strong>Wednesday Home Fellowships:</strong> 7:00pm – 8:00pm</li>
+            <li><strong>Tuesday Home Bible Churches:</strong> evening (home fellowship)</li>
+            <li><strong>Wednesday Midweek Service:</strong> evening</li>
+            <li><strong>Friday Kesha (Overnight Prayer):</strong> 6:00pm – Midnight</li>
           </ul>
         </div>
       </section>

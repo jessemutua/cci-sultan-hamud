@@ -16,11 +16,13 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold mb-2 text-sm uppercase tracking-wide text-gold">Service Times</h4>
           <ul className="text-sm space-y-1 text-brand-100">
-            <li>Sunday School — 8:00am – 9:00am</li>
+            <li>Sunday School — 7:00am – 9:00am</li>
             <li>First Service — 9:00am – 10:30am</li>
-            <li>Second Service — 10:30am – 12:30pm</li>
+            <li>Second Service — 10:30am onwards</li>
             <li className="text-brand-300 text-xs">(Sunday School & Teens Class run alongside Second Service)</li>
-            <li>Wednesday Home Fellowships — 7:00pm – 8:00pm</li>
+            <li>Tuesday Home Bible Churches (Fellowship) — evening</li>
+            <li>Wednesday Midweek Service — evening</li>
+            <li>Friday Kesha (Overnight Prayer) — 6:00pm – Midnight</li>
           </ul>
         </div>
         <div>
