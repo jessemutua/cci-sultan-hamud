@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/client';
 import EventCard from '../components/EventCard';
+import HeroCarousel from '../components/HeroCarousel';
 
 export default function Home() {
   const [events, setEvents] = useState([]);
@@ -17,19 +18,21 @@ export default function Home() {
 
   return (
     <div>
-      <section className="bg-gradient-to-b from-brand-900 to-brand-700 text-white">
-        <div className="max-w-6xl mx-auto px-4 py-24 text-center">
+      <section className="relative bg-gradient-to-b from-brand-900 to-brand-700 text-white overflow-hidden">
+        <HeroCarousel />
+        <div className="relative z-10 max-w-6xl mx-auto px-4 py-24 text-center">
           <p className="uppercase tracking-widest text-gold text-sm mb-3">
             Christian Church International
           </p>
-          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">
+          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-2">
             CCI Sultan Hamud
           </h1>
+          <p className="font-serif text-lg text-gold mb-4">Jesus Worship Center</p>
           <p className="max-w-2xl mx-auto text-brand-100 text-lg">
             A community of believers impacting the world with the gospel of our Lord Jesus
             Christ — along Mombasa Road, Sultan Hamud.
           </p>
-          <div className="mt-8 flex justify-center gap-4">
+          <div className="mt-8 flex justify-center gap-4 flex-wrap">
             <Link
               to="/events"
               className="bg-gold text-brand-900 font-semibold px-6 py-3 rounded-md hover:opacity-90"
@@ -37,10 +40,10 @@ export default function Home() {
               Upcoming Events
             </Link>
             <Link
-              to="/contact"
+              to="/visit"
               className="border border-white/40 px-6 py-3 rounded-md hover:bg-white/10"
             >
-              Plan a Visit
+              Plan a Visit & Give
             </Link>
           </div>
         </div>
@@ -66,9 +69,10 @@ export default function Home() {
         <div className="bg-brand-50 border border-brand-100 rounded-lg p-6">
           <h3 className="font-serif text-lg font-semibold text-brand-900 mb-3">Service Times</h3>
           <ul className="space-y-2 text-brand-700 text-sm">
-            <li><strong>Sunday Corporate Prayer:</strong> 8:00am – 9:00am</li>
-            <li><strong>Sunday Service:</strong> 9:00am – 12:30pm</li>
-            <li><strong>Children & Teens Service:</strong> 10:00am – 11:30am</li>
+            <li><strong>Sunday School:</strong> 8:00am – 9:00am</li>
+            <li><strong>First Service:</strong> 9:00am – 10:30am</li>
+            <li><strong>Second Service:</strong> 10:30am – 12:30pm</li>
+            <li className="text-brand-500 text-xs">Sunday School (2nd session) & Teens Class run alongside Second Service</li>
             <li><strong>Wednesday Home Fellowships:</strong> 7:00pm – 8:00pm</li>
           </ul>
         </div>
@@ -87,7 +91,7 @@ export default function Home() {
           ) : events.length ? (
             <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
               {events.map((e) => (
-                <EventCard key={e._id} event={e} />
+                <EventCard key={e._id} event={e} allowRsvp />
               ))}
             </div>
           ) : (

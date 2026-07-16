@@ -6,6 +6,7 @@ const links = [
   { to: '/about', label: 'About & Our Covering' },
   { to: '/events', label: 'Events' },
   { to: '/gallery', label: 'Gallery' },
+  { to: '/visit', label: 'Visit & Give' },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -15,8 +16,13 @@ export default function Navbar() {
   return (
     <header className="bg-brand-900 text-white sticky top-0 z-50 shadow-md">
       <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
-        <NavLink to="/" className="font-serif text-lg font-semibold tracking-wide">
-          CCI <span className="text-gold">Sultan Hamud</span>
+        <NavLink to="/" className="leading-tight">
+          <span className="font-serif text-lg font-semibold tracking-wide block">
+            CCI <span className="text-gold">Sultan Hamud</span>
+          </span>
+          <span className="text-[10px] uppercase tracking-widest text-brand-300 block">
+            Jesus Worship Center
+          </span>
         </NavLink>
 
         <nav className="hidden md:flex gap-6 text-sm">

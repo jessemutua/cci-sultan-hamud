@@ -9,11 +9,15 @@ export default function Contact() {
           <h2 className="font-serif text-lg font-semibold text-brand-900 mb-3">Location</h2>
           <p className="text-brand-700 mb-4">CCI Sultan Hamud, along Mombasa Road, Sultan Hamud, Makueni County, Kenya.</p>
 
-          <h2 className="font-serif text-lg font-semibold text-brand-900 mb-3 mt-6">Service Times</h2>
+          <h2 className="font-serif text-lg font-semibold text-brand-900 mb-3 mt-6">Order of Service — Sunday</h2>
           <ul className="space-y-2 text-brand-700 text-sm">
-            <li><strong>Sunday Corporate Prayer:</strong> 8:00am – 9:00am</li>
-            <li><strong>Sunday Service:</strong> 9:00am – 12:30pm</li>
-            <li><strong>Children & Teens Service:</strong> 10:00am – 11:30am</li>
+            <li><strong>Sunday School:</strong> 8:00am – 9:00am</li>
+            <li><strong>First Service:</strong> 9:00am – 10:30am</li>
+            <li><strong>Second Service:</strong> 10:30am – 12:30pm</li>
+            <li className="text-brand-500 text-xs">Sunday School (2nd session) & Teens Class run alongside Second Service</li>
+          </ul>
+          <h2 className="font-serif text-lg font-semibold text-brand-900 mb-3 mt-6">Midweek</h2>
+          <ul className="space-y-2 text-brand-700 text-sm">
             <li><strong>Wednesday Home Fellowships:</strong> 7:00pm – 8:00pm</li>
           </ul>
 

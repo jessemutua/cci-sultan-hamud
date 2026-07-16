@@ -7,6 +7,7 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/auth');
 const eventRoutes = require('./routes/events');
 const photoRoutes = require('./routes/photos');
+const visitRoutes = require('./routes/visits');
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/photos', photoRoutes);
+app.use('/api/visits', visitRoutes);
 
 // Fallback error handler
 app.use((err, req, res, next) => {

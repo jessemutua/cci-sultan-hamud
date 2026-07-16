@@ -40,7 +40,7 @@ export default function Events() {
       ) : events.length ? (
         <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6">
           {events.map((e) => (
-            <EventCard key={e._id} event={e} />
+            <EventCard key={e._id} event={e} allowRsvp={tab === 'upcoming'} />
           ))}
         </div>
       ) : (

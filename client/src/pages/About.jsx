@@ -1,7 +1,8 @@
 export default function About() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-16">
-      <h1 className="font-serif text-3xl font-bold text-brand-900 mb-2">About CCI Sultan Hamud</h1>
+      <h1 className="font-serif text-3xl font-bold text-brand-900 mb-1">About CCI Sultan Hamud</h1>
+      <p className="text-gold uppercase tracking-widest text-sm mb-4">Jesus Worship Center</p>
       <p className="text-brand-600 mb-10">Our local church, and where we fit in the CCI family.</p>
 
       <section className="mb-12">
@@ -46,26 +47,21 @@ export default function About() {
           </li>
           <li className="flex gap-3">
             <span className="font-bold text-gold w-6">2.</span>
-            Diocesan Bishops — CCI is organized into dioceses (administrative, not strictly
-            geographic), each overseeing at least 20 churches
+            Bishop Kilonzo — overseeing the Makueni East Diocese
           </li>
           <li className="flex gap-3">
             <span className="font-bold text-gold w-6">3.</span>
-            Regional oversight within each diocese
+            <strong>CCI Sultan Hamud — Jesus Worship Center</strong> — our local church
           </li>
           <li className="flex gap-3">
             <span className="font-bold text-gold w-6">4.</span>
-            <strong>CCI Sultan Hamud</strong> — our local church
-          </li>
-          <li className="flex gap-3">
-            <span className="font-bold text-gold w-6">5.</span>
             Rev. Peter & Pst. Damaris Kilonzo — Lead Pastors, plus home church fellowships and
             local ministries
           </li>
         </ol>
         <p className="text-xs text-brand-500 mt-4">
-          Note: CCI's published diocese listing doesn't yet name every branch by diocese —
-          we'll update this section with our specific diocesan affiliation once confirmed.
+          CCI Sultan Hamud sits within the Makueni East Diocese under Bishop Kilonzo's
+          oversight, itself under the national leadership of Archbishop Dr. Henry Mulandi.
         </p>
       </section>
     </div>

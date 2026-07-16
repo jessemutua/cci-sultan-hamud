@@ -19,7 +19,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="flex gap-3 mb-8">
-        {['events', 'photos'].map((t) => (
+        {['events', 'photos', 'visits'].map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
@@ -32,13 +32,16 @@ export default function AdminDashboard() {
         ))}
       </div>
 
-      {tab === 'events' ? <EventsManager /> : <PhotosManager />}
+      {tab === 'events' && <EventsManager />}
+      {tab === 'photos' && <PhotosManager />}
+      {tab === 'visits' && <VisitsManager />}
     </div>
   );
 }
 
 function EventsManager() {
   const [events, setEvents] = useState([]);
+  const [rsvpView, setRsvpView] = useState(null); // { eventId, rsvps, totalSeats }
   const [form, setForm] = useState({
     title: '',
     description: '',
@@ -79,6 +82,11 @@ function EventsManager() {
     if (!confirm('Delete this event?')) return;
     await api.delete(`/events/${id}`);
     loadEvents();
+  }
+
+  async function viewRsvps(id) {
+    const { data } = await api.get(`/events/${id}/rsvps`);
+    setRsvpView({ eventId: id, ...data });
   }
 
   return (
@@ -138,18 +146,96 @@ function EventsManager() {
         <h2 className="font-serif text-lg font-semibold text-brand-900 mb-4">All Events</h2>
         <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
           {events.map((e) => (
-            <div key={e._id} className="flex items-center justify-between bg-white border border-brand-100 rounded-md p-3">
-              <div>
-                <p className="font-semibold text-brand-900">{e.title}</p>
-                <p className="text-xs text-brand-500">{new Date(e.date).toLocaleString()}</p>
+            <div key={e._id} className="bg-white border border-brand-100 rounded-md p-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-semibold text-brand-900">{e.title}</p>
+                  <p className="text-xs text-brand-500">{new Date(e.date).toLocaleString()}</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <button onClick={() => viewRsvps(e._id)} className="text-brand-600 text-sm hover:underline">
+                    Seats
+                  </button>
+                  <button onClick={() => handleDelete(e._id)} className="text-red-600 text-sm hover:underline">
+                    Delete
+                  </button>
+                </div>
               </div>
-              <button onClick={() => handleDelete(e._id)} className="text-red-600 text-sm hover:underline">
-                Delete
-              </button>
+              {rsvpView?.eventId === e._id && (
+                <div className="mt-3 pt-3 border-t border-brand-100 text-sm">
+                  <p className="font-semibold text-brand-800 mb-1">
+                    {rsvpView.totalSeats} seat(s) reserved
+                  </p>
+                  {rsvpView.rsvps.map((r) => (
+                    <p key={r._id} className="text-brand-600">
+                      {r.name} — {r.phone} ({r.seats} seat{r.seats > 1 ? 's' : ''})
+                    </p>
+                  ))}
+                  {!rsvpView.rsvps.length && <p className="text-brand-500">No reservations yet.</p>}
+                </div>
+              )}
             </div>
           ))}
           {!events.length && <p className="text-brand-500 text-sm">No events yet.</p>}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function VisitsManager() {
+  const [visits, setVisits] = useState([]);
+
+  function loadVisits() {
+    api.get('/visits').then((res) => setVisits(res.data));
+  }
+
+  useEffect(() => {
+    loadVisits();
+  }, []);
+
+  async function updateStatus(id, status) {
+    await api.patch(`/visits/${id}`, { status });
+    loadVisits();
+  }
+
+  async function handleDelete(id) {
+    if (!confirm('Delete this visit request?')) return;
+    await api.delete(`/visits/${id}`);
+    loadVisits();
+  }
+
+  return (
+    <div>
+      <h2 className="font-serif text-lg font-semibold text-brand-900 mb-4">Visit Requests</h2>
+      <div className="space-y-3">
+        {visits.map((v) => (
+          <div key={v._id} className="bg-white border border-brand-100 rounded-md p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p className="font-semibold text-brand-900">{v.name} · {v.guests} guest(s)</p>
+              <p className="text-sm text-brand-600">{v.phone} {v.email ? `· ${v.email}` : ''}</p>
+              <p className="text-sm text-brand-500">
+                Visiting: {new Date(v.visitDate).toLocaleDateString()}
+              </p>
+              {v.message && <p className="text-sm text-brand-700 mt-1 italic">"{v.message}"</p>}
+            </div>
+            <div className="flex items-center gap-2">
+              <select
+                value={v.status}
+                onChange={(e) => updateStatus(v._id, e.target.value)}
+                className="border border-brand-200 rounded-md px-2 py-1 text-sm"
+              >
+                {['new', 'contacted', 'visited'].map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+              <button onClick={() => handleDelete(v._id)} className="text-red-600 text-sm hover:underline">
+                Delete
+              </button>
+            </div>
+          </div>
+        ))}
+        {!visits.length && <p className="text-brand-500 text-sm">No visit requests yet.</p>}
       </div>
     </div>
   );
@@ -200,6 +286,10 @@ function PhotosManager() {
     <div className="grid md:grid-cols-2 gap-10">
       <form onSubmit={handleUpload} className="bg-brand-50 border border-brand-100 rounded-lg p-6 space-y-4">
         <h2 className="font-serif text-lg font-semibold text-brand-900">Upload Photos</h2>
+        <p className="text-xs text-brand-500 -mt-2">
+          Tip: tag photos with the album name <strong>Hero</strong> to have them appear in the
+          sliding carousel on the homepage.
+        </p>
         {status && <p className="text-sm text-brand-600">{status}</p>}
 
         <input
