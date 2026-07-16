@@ -5,6 +5,7 @@ const links = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About & Our Covering' },
   { to: '/events', label: 'Events' },
+  { to: '/ministries', label: 'Ministries' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/visit', label: 'Visit & Give' },
   { to: '/contact', label: 'Contact' },

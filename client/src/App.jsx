@@ -6,6 +6,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Home from './pages/Home';
 import About from './pages/About';
 import Events from './pages/Events';
+import Ministries from './pages/Ministries';
+import MinistryDetail from './pages/MinistryDetail';
 import Gallery from './pages/Gallery';
 import Visit from './pages/Visit';
 import Contact from './pages/Contact';
@@ -21,6 +23,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/ministries" element={<Ministries />} />
+          <Route path="/ministries/:id" element={<MinistryDetail />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/visit" element={<Visit />} />
           <Route path="/contact" element={<Contact />} />

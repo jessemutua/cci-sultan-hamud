@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/client';
 import EventCard from '../components/EventCard';
+import MinistryCard from '../components/MinistryCard';
 import HeroCarousel from '../components/HeroCarousel';
 
 export default function Home() {
   const [events, setEvents] = useState([]);
+  const [ministries, setMinistries] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -14,6 +16,11 @@ export default function Home() {
       .then((res) => setEvents(res.data.slice(0, 3)))
       .catch(() => setEvents([]))
       .finally(() => setLoading(false));
+
+    api
+      .get('/ministries')
+      .then((res) => setMinistries(res.data.slice(0, 4)))
+      .catch(() => setMinistries([]));
   }, []);
 
   return (
@@ -99,6 +106,22 @@ export default function Home() {
           )}
         </div>
       </section>
+
+      {ministries.length > 0 && (
+        <section className="max-w-6xl mx-auto px-4 py-16">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="font-serif text-2xl font-semibold text-brand-900">Our Ministries</h2>
+            <Link to="/ministries" className="text-brand-600 hover:text-gold text-sm font-semibold">
+              View all →
+            </Link>
+          </div>
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+            {ministries.map((m) => (
+              <MinistryCard key={m._id} ministry={m} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -19,7 +19,7 @@ export default function AdminDashboard() {
       </div>
 
       <div className="flex gap-3 mb-8">
-        {['events', 'photos', 'visits'].map((t) => (
+        {['events', 'ministries', 'photos', 'visits'].map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
@@ -33,6 +33,7 @@ export default function AdminDashboard() {
       </div>
 
       {tab === 'events' && <EventsManager />}
+      {tab === 'ministries' && <MinistriesManager />}
       {tab === 'photos' && <PhotosManager />}
       {tab === 'visits' && <VisitsManager />}
     </div>
@@ -177,6 +178,112 @@ function EventsManager() {
             </div>
           ))}
           {!events.length && <p className="text-brand-500 text-sm">No events yet.</p>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MinistriesManager() {
+  const [ministries, setMinistries] = useState([]);
+  const [form, setForm] = useState({ name: '', description: '', leaderName: '', leaderRole: 'Ministry Lead' });
+  const [imageFile, setImageFile] = useState(null);
+  const [status, setStatus] = useState('');
+
+  function loadMinistries() {
+    api.get('/ministries').then((res) => setMinistries(res.data));
+  }
+
+  useEffect(() => {
+    loadMinistries();
+  }, []);
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setStatus('Saving…');
+    try {
+      const fd = new FormData();
+      Object.entries(form).forEach(([key, value]) => fd.append(key, value));
+      if (imageFile) fd.append('image', imageFile);
+
+      await api.post('/ministries', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
+      setStatus('Ministry added.');
+      setForm({ name: '', description: '', leaderName: '', leaderRole: 'Ministry Lead' });
+      setImageFile(null);
+      loadMinistries();
+    } catch (err) {
+      setStatus(err.response?.data?.message || 'Failed to save ministry.');
+    }
+  }
+
+  async function handleDelete(id) {
+    if (!confirm('Delete this ministry?')) return;
+    await api.delete(`/ministries/${id}`);
+    loadMinistries();
+  }
+
+  return (
+    <div className="grid md:grid-cols-2 gap-10">
+      <form onSubmit={handleSubmit} className="bg-brand-50 border border-brand-100 rounded-lg p-6 space-y-4">
+        <h2 className="font-serif text-lg font-semibold text-brand-900">Add Ministry</h2>
+        <p className="text-xs text-brand-500 -mt-2">
+          After creating a ministry, go to the Photos tab and upload team photos using this
+          ministry's exact name as the album — they'll show up on that ministry's page.
+        </p>
+        {status && <p className="text-sm text-brand-600">{status}</p>}
+
+        <input
+          placeholder="Ministry name (e.g. Broadcast Ministry)"
+          className="w-full border border-brand-200 rounded-md px-3 py-2"
+          value={form.name}
+          onChange={(e) => setForm({ ...form, name: e.target.value })}
+          required
+        />
+        <textarea
+          placeholder="Description — what this ministry does"
+          className="w-full border border-brand-200 rounded-md px-3 py-2"
+          rows={3}
+          value={form.description}
+          onChange={(e) => setForm({ ...form, description: e.target.value })}
+        />
+        <input
+          placeholder="Leader's name"
+          className="w-full border border-brand-200 rounded-md px-3 py-2"
+          value={form.leaderName}
+          onChange={(e) => setForm({ ...form, leaderName: e.target.value })}
+        />
+        <input
+          placeholder="Leader's title (e.g. Ministry Lead, Coordinator)"
+          className="w-full border border-brand-200 rounded-md px-3 py-2"
+          value={form.leaderRole}
+          onChange={(e) => setForm({ ...form, leaderRole: e.target.value })}
+        />
+        <input
+          type="file"
+          accept="image/*"
+          onChange={(e) => setImageFile(e.target.files[0])}
+          className="w-full text-sm"
+        />
+        <button type="submit" className="w-full bg-brand-900 text-white py-2 rounded-md font-semibold hover:bg-brand-800">
+          Add Ministry
+        </button>
+      </form>
+
+      <div>
+        <h2 className="font-serif text-lg font-semibold text-brand-900 mb-4">All Ministries</h2>
+        <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
+          {ministries.map((m) => (
+            <div key={m._id} className="flex items-center justify-between bg-white border border-brand-100 rounded-md p-3">
+              <div>
+                <p className="font-semibold text-brand-900">{m.name}</p>
+                {m.leaderName && <p className="text-xs text-brand-500">{m.leaderRole}: {m.leaderName}</p>}
+              </div>
+              <button onClick={() => handleDelete(m._id)} className="text-red-600 text-sm hover:underline">
+                Delete
+              </button>
+            </div>
+          ))}
+          {!ministries.length && <p className="text-brand-500 text-sm">No ministries yet.</p>}
         </div>
       </div>
     </div>

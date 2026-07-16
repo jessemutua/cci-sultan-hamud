@@ -28,6 +28,7 @@ export default function Footer() {
           <ul className="text-sm space-y-1 text-brand-100">
             <li><Link to="/about" className="hover:text-gold">About & Our Covering</Link></li>
             <li><Link to="/events" className="hover:text-gold">Events</Link></li>
+            <li><Link to="/ministries" className="hover:text-gold">Ministries</Link></li>
             <li><Link to="/gallery" className="hover:text-gold">Gallery</Link></li>
             <li><Link to="/visit" className="hover:text-gold">Visit & Give</Link></li>
             <li><Link to="/contact" className="hover:text-gold">Contact</Link></li>

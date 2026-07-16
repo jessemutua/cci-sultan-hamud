@@ -8,6 +8,7 @@ const authRoutes = require('./routes/auth');
 const eventRoutes = require('./routes/events');
 const photoRoutes = require('./routes/photos');
 const visitRoutes = require('./routes/visits');
+const ministryRoutes = require('./routes/ministries');
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/photos', photoRoutes);
 app.use('/api/visits', visitRoutes);
+app.use('/api/ministries', ministryRoutes);
 
 // Fallback error handler
 app.use((err, req, res, next) => {
