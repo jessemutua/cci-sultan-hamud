@@ -69,6 +69,15 @@ npm run dev
 It runs on `http://localhost:5000` by default. Visit `http://localhost:5000/api/health` to
 confirm it's up.
 
+Optionally, seed the five starter ministries (Pastoral, Youth, Broadcast, Catering, Hygiene)
+so the Ministries page isn't empty at launch — no photos attached, they'll show the site's
+placeholder graphic until real cover photos and descriptions are added from the admin
+dashboard:
+
+```bash
+npm run seed:ministries
+```
+
 ## 5. Frontend setup
 
 ```bash

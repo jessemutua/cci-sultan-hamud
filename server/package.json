@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
-    "seed:admin": "node scripts/seedAdmin.js"
+    "seed:admin": "node scripts/seedAdmin.js",
+    "seed:ministries": "node scripts/seedMinistries.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
