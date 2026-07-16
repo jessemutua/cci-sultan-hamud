@@ -115,13 +115,29 @@ No developer involvement needed for routine updates — that's the entire point 
 
 **Recommended combo (both have solid free tiers):**
 
-- **Backend → Render** (or Railway/Fly.io): create a new Web Service pointed at `server/`,
-  set the same environment variables from `.env` in Render's dashboard, build command
-  `npm install`, start command `npm start`.
+- **Backend → Render**, using the included blueprint:
+  1. Go to [render.com](https://render.com) → sign in with GitHub.
+  2. Click **New +** → **Blueprint**.
+  3. Select the `cci-sultan-hamud` repo — Render will detect `render.yaml` at the repo root
+     automatically and pre-fill the service (root dir `server`, build/start commands).
+  4. It'll prompt you to fill in each environment variable (`MONGO_URI`, `CLOUDINARY_*`,
+     `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `CLIENT_URL`) — same values as your
+     local `server/.env`. Leave `CLIENT_URL` pointing at your Vercel URL once you have it
+     (you can update it after the fact too).
+  5. Deploy. You'll get a URL like `https://cci-sultan-hamud-api.onrender.com`.
+  6. Note: free-tier Render services spin down after inactivity and take ~30–60s to wake up
+     on the first request after idling — normal, not a bug.
+
 - **Frontend → Vercel** (or Netlify): import `client/` as the project root, set
-  `VITE_API_URL` to your deployed backend's URL (e.g. `https://cci-api.onrender.com/api`).
-- Update `CLIENT_URL` in the backend's env vars to your deployed frontend URL, so CORS allows it.
+  `VITE_API_URL` to your deployed backend's URL (e.g. `https://cci-sultan-hamud-api.onrender.com/api`).
+- Once both are live, update `CLIENT_URL` in Render's env vars to your actual Vercel URL so
+  CORS allows it, and redeploy the backend.
 - Buy/point a domain (e.g. `ccisultanhamud.org` or similar) at the Vercel deployment.
+
+**Seeding the live database:** the seed scripts (`npm run seed:admin`, `npm run seed:ministries`)
+just need `MONGO_URI` in your `.env` to point at the same Atlas cluster your live backend
+uses — run them from your own machine (VS Code terminal), not from Render, since Render's
+free tier doesn't offer easy shell access.
 
 **Custom domain email / WhatsApp integration, service livestream embeds, sermon audio
 archive, and giving/donations** are natural next additions once the core site is live — happy
